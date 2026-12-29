@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10b981" />
+  <meta name="description" content="Progressive Web App per la generazione crittografica sicura (CSPRNG) di codici casuali a 128 bit offline." />
+  <title>CSPRNG 128-Bit Generator — PWA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">128</div>
+        <div>
+          <h1>CSPRNG 128-Bit Generator</h1>
+          <p class="subtitle">Entropia crittografica hardware/OS via Web Crypto API • 100% Offline</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="status-badge" class="badge">CSPRNG Locale • Pronto</span>
+        <button id="btn-install" class="hidden" type="button">Installa App</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Controlli principali">
+      <button id="btn-generate" class="primary" type="button">
+        Genera Nuovo Token (Spazio)
+      </button>
+      <div class="toggles">
+        <label class="toggle-label">
+          <input type="checkbox" id="opt-uppercase" />
+          Maiuscolo (HEX / UUID)
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="opt-rfc4122" checked />
+          Bit Versione/Variante UUID v4 (RFC 4122)
+        </label>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Formati generati">
+      <article class="card">
+        <div class="card-header">
+          <span class="card-title">Esadecimale (32 caratteri / 128 bit)</span>
+          <button class="small" type="button" data-copy="val-hex">Copia</button>
+        </div>
+        <div id="val-hex" class="value-box"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-title">UUID (Formato 8-4-4-4-12)</span>
+          <button class="small" type="button" data-copy="val-uuid">Copia</button>
+        </div>
+        <div id="val-uuid" class="value-box"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-title">Base64 Standard</span>
+          <button class="small" type="button" data-copy="val-base64">Copia</button>
+        </div>
+        <div id="val-base64" class="value-box"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-title">Base64URL (No Padding)</span>
+          <button class="small" type="button" data-copy="val-base64url">Copia</button>
+        </div>
+        <div id="val-base64url" class="value-box"></div>
+      </article>
+
+      <article class="card" style="grid-column: 1 / -1;">
+        <div class="card-header">
+          <span class="card-title">Array Uint8 (16 Byte)</span>
+          <button class="small" type="button" data-copy="val-bytes">Copia</button>
+        </div>
+        <div id="val-bytes" class="value-box"></div>
+      </article>
+
+      <article class="card" style="grid-column: 1 / -1;">
+        <div class="card-header">
+          <span class="card-title">Ispezione Binaria (16 Ottetti = 128 Bit)</span>
+        </div>
+        <div id="binary-container" class="binary-grid"></div>
+      </article>
+    </section>
+
+    <section class="bulk-section" aria-label="Generatore massivo">
+      <div class="card-header">
+        <span class="card-title">Generazione Massiva &amp; Esportazione</span>
+      </div>
+      <div class="bulk-controls">
+        <label class="toggle-label">
+          Quantità:
+          <input type="number" id="bulk-count" min="1" max="500" value="10" />
+        </label>
+        <label class="toggle-label">
+          Formato:
+          <select id="bulk-format">
+            <option value="hex">Esadecimale (HEX)</option>
+            <option value="uuid">UUID v4</option>
+            <option value="base64">Base64</option>
+            <option value="base64url">Base64URL</option>
+          </select>
+        </label>
+        <button id="btn-bulk-gen" class="primary" type="button">Genera Lista</button>
+        <button id="btn-bulk-copy" type="button">Copia Lista</button>
+        <button id="btn-export-txt" type="button">.TXT</button>
+        <button id="btn-export-json" type="button">.JSON</button>
+        <button id="btn-export-csv" type="button">.CSV</button>
+      </div>
+      <textarea id="bulk-output" readonly aria-label="Risultati generazione massiva"></textarea>
+    </section>
+
+    <footer>
+      Nessun dato viene inviato in rete. La generazione avviene interamente in memoria tramite <code>crypto.getRandomValues(new Uint8Array(16))</code>.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
